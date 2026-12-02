@@ -46,10 +46,12 @@ FROM base
 LABEL org.opencontainers.image.source=https://github.com/caiobarilli/llm-gateway
 
 RUN apt-get update \
-    && apt-get install --yes --no-install-recommends --only-upgrade zlib1g \
+    && apt-get install --yes --no-install-recommends --only-upgrade zlib1g libzstd1 \
     && rm -rf /var/lib/apt/lists/* \
     && dpkg-query --show --showformat='zlib1g ${Version}\n' zlib1g \
-    && dpkg --compare-versions "$(dpkg-query --show --showformat='${Version}' zlib1g)" ge '1:1.3.dfsg+really1.3.1-1+deb13u1'
+    && dpkg --compare-versions "$(dpkg-query --show --showformat='${Version}' zlib1g)" ge '1:1.3.dfsg+really1.3.1-1+deb13u1' \
+    && dpkg-query --show --showformat='libzstd1 ${Version}\n' libzstd1 \
+    && dpkg --compare-versions "$(dpkg-query --show --showformat='${Version}' libzstd1)" ge '1.5.7+dfsg-1+deb13u1'
 
 RUN python -m pip uninstall --yes --no-input pip \
     && groupadd --system --gid 10002 gateway \
