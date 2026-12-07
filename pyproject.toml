@@ -7,7 +7,7 @@ name = "llm-gateway"
 version = "0.1.2"
 requires-python = "==3.13.*"
 dependencies = [
-    "fastapi==0.165.0",
+    "fastapi==0.165.1",
     "httpx2==2.18.0",
     "jsonschema==4.26.0",
     "pydantic==2.14.4",
